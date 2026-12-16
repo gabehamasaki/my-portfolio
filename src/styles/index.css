@@ -3,25 +3,8 @@
 @import 'hamasakis-ui/tokens.css';
 @import 'hamasakis-ui/theme.css';
 
-/* O kit fixa 15px no :root; em telas grandes o site inteiro (rem) acompanha a largura. */
 html {
   scroll-behavior: smooth;
-}
-
-:root {
-  font-size: 16px;
-}
-
-@media (min-width: 1280px) {
-  :root {
-    font-size: 17px;
-  }
-}
-
-@media (min-width: 1536px) {
-  :root {
-    font-size: 19px;
-  }
 }
 
 body {
