@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useTheme } from '@/context';
+import { Button } from 'hamasakis-ui/button';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 interface AutoCarouselProps {
@@ -19,7 +19,6 @@ export function AutoCarousel({
   autoplayEnabled,
   children,
 }: AutoCarouselProps) {
-  const { isDark } = useTheme();
   const prefersReducedMotion = usePrefersReducedMotion();
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: itemCount > 1, align: 'start' });
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -53,10 +52,6 @@ export function AutoCarousel({
     return () => window.clearInterval(timer);
   }, [autoplayEnabled, emblaApi, intervalMs, isPaused, itemCount, prefersReducedMotion]);
 
-  const navButtonClass = `absolute top-1/2 z-10 -translate-y-1/2 rounded-full p-2 backdrop-blur-sm transition-colors ${
-    isDark ? 'bg-black/50 text-white hover:bg-black/70' : 'bg-white/90 text-gray-900 hover:bg-white'
-  }`;
-
   return (
     <div
       className="relative"
@@ -73,34 +68,20 @@ export function AutoCarousel({
 
       {itemCount > 1 && (
         <>
-          <button
-            type="button"
-            onClick={scrollPrev}
-            className={`${navButtonClass} left-0`}
-            aria-label="Previous slide"
-          >
+          <Button icon onClick={scrollPrev} className="absolute left-0 top-1/2 z-10 -translate-y-1/2" aria-label="Previous slide">
             <ChevronLeft className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={scrollNext}
-            className={`${navButtonClass} right-0`}
-            aria-label="Next slide"
-          >
+          </Button>
+          <Button icon onClick={scrollNext} className="absolute right-0 top-1/2 z-10 -translate-y-1/2" aria-label="Next slide">
             <ChevronRight className="h-5 w-5" />
-          </button>
+          </Button>
           <div className="mt-4 flex justify-center gap-1.5">
             {Array.from({ length: itemCount }).map((_, index) => (
               <button
                 key={index}
                 type="button"
                 onClick={() => emblaApi?.scrollTo(index)}
-                className={`h-2 w-2 rounded-full transition-colors ${
-                  index === selectedIndex
-                    ? 'bg-purple-500'
-                    : isDark
-                      ? 'bg-white/30 hover:bg-white/50'
-                      : 'bg-black/20 hover:bg-black/40'
+                className={`size-3 cursor-pointer border-2 border-line ${
+                  index === selectedIndex ? 'bg-lamp' : 'bg-well hover:bg-bar'
                 }`}
                 aria-label={`Go to slide ${index + 1}`}
               />

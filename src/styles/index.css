@@ -1,6 +1,15 @@
 @import './fonts.css';
 @import './tailwind.css';
-@import './theme.css';
+@import 'hamasakis-ui/tokens.css';
+@import 'hamasakis-ui/theme.css';
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--sky);
+}
 
 .portfolio-section {
   content-visibility: auto;

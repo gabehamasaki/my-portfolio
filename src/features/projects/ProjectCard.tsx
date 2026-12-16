@@ -1,8 +1,10 @@
 import { motion } from 'motion/react';
 import { ExternalLink, Github } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { useTheme } from '@/context';
+import { Badge } from 'hamasakis-ui/badge';
+import { Button } from 'hamasakis-ui/button';
+import { Card, CardTitle } from 'hamasakis-ui/card';
+import { Tooltip } from 'hamasakis-ui/tooltip';
 import { ProjectImageCarousel } from './ProjectImageCarousel';
 
 interface ProjectCardProps {
@@ -17,90 +19,65 @@ interface ProjectCardProps {
 
 export function ProjectCard({ title, description, tech, link, github, images, index }: ProjectCardProps) {
   const { t } = useTranslation();
-  const { theme, isDark } = useTheme();
 
   return (
     <motion.div
-      className={`group relative flex h-full min-h-80 flex-col ${theme.cardBg} ${theme.border} border p-8 overflow-hidden transition-all duration-500`}
+      className="flex h-full flex-col"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: 0.1 * index }}
-      whileHover={{ y: -8 }}
     >
-      {/* Gradient overlay on hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 to-violet-500/0 group-hover:from-purple-500/10 group-hover:to-violet-500/10 transition-all duration-500" />
-
-      {/* Glow effect */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 shadow-[inset_0_0_60px_rgba(124,58,237,0.1)]" />
-
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+      <Card className="flex-1 min-h-80 p-5">
         {images && images.length > 0 && <ProjectImageCarousel images={images} title={title} />}
 
-        <div className="mb-4 flex shrink-0 items-start justify-between">
-          <h3 className={`text-2xl font-serif transition-colors duration-300 group-hover:text-purple-400`}>
-            {title}
-          </h3>
-          <div className="flex gap-2">
+        <div className="flex shrink-0 items-start justify-between gap-2">
+          <CardTitle className="text-2xl">{title}</CardTitle>
+          <div className="flex">
             {github && (
-              <a
-                href={github}
-                className={`p-2 ${theme.textTertiary} hover:text-purple-400 transition-colors`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Github className="w-5 h-5" />
-              </a>
+              <Button asChild icon variant="ghost" aria-label="GitHub">
+                <a href={github} target="_blank" rel="noopener noreferrer">
+                  <Github className="w-5 h-5" />
+                </a>
+              </Button>
             )}
             {link && (
-              <a
-                href={link}
-                className={`p-2 ${theme.textTertiary} hover:text-purple-400 transition-colors`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <ExternalLink className="w-5 h-5" />
-              </a>
+              <Button asChild icon variant="ghost" aria-label={title}>
+                <a href={link} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="w-5 h-5" />
+                </a>
+              </Button>
             )}
           </div>
         </div>
 
-        <p className={`${theme.textSecondary} mb-6 min-h-[4.5rem] flex-1 leading-relaxed`}>
-          {description}
-        </p>
+        <p className="text-soft min-h-[4.5rem] flex-1 leading-relaxed">{description}</p>
 
-        <TooltipProvider>
-          <div className={`mt-auto flex shrink-0 flex-wrap gap-2${isDark ? ' dark' : ''}`}>
-            {tech.map((techLabel) => {
-              const hintKey = techLabel.toLowerCase();
-              const hint = t(`projects.techHints.${hintKey}`, { defaultValue: '' });
-              const hasHint = hint.length > 0;
-              const badgeClassName = `text-xs uppercase tracking-wider px-3 py-1.5 rounded-full ${isDark ? 'bg-white/5 text-purple-300' : 'bg-black/5 text-purple-600'} border border-purple-500/20 transition-all duration-300 hover:border-purple-500/50${hasHint ? ' cursor-help' : ''}`;
+        <div className="mt-auto flex shrink-0 flex-wrap gap-2">
+          {tech.map((techLabel) => {
+            const hint = t(`projects.techHints.${techLabel.toLowerCase()}`, { defaultValue: '' });
+            const badge = (
+              <Badge
+                key={techLabel}
+                className={`uppercase tracking-wider${hint ? ' cursor-help' : ''}`}
+                tabIndex={hint ? 0 : undefined}
+              >
+                {techLabel}
+              </Badge>
+            );
 
-              if (!hasHint) {
-                return (
-                  <span key={techLabel} className={badgeClassName}>
-                    {techLabel}
-                  </span>
-                );
-              }
+            if (!hint) {
+              return badge;
+            }
 
-              return (
-                <Tooltip key={techLabel}>
-                  <TooltipTrigger asChild>
-                    <span className={badgeClassName} tabIndex={0}>
-                      {techLabel}
-                    </span>
-                  </TooltipTrigger>
-                  <TooltipContent side="top" className="normal-case tracking-normal leading-relaxed">
-                    {hint}
-                  </TooltipContent>
-                </Tooltip>
-              );
-            })}
-          </div>
-        </TooltipProvider>
-      </div>
+            return (
+              <Tooltip key={techLabel} content={<span className="block max-w-xs font-normal leading-relaxed">{hint}</span>}>
+                {badge}
+              </Tooltip>
+            );
+          })}
+        </div>
+      </Card>
     </motion.div>
   );
 }

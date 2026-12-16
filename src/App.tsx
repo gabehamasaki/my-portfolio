@@ -1,6 +1,6 @@
-import { ThemeProvider, useTheme } from '@/context';
+import { ThemeProvider } from 'hamasakis-ui/theme-provider';
+import { TooltipProvider } from 'hamasakis-ui/tooltip';
 import { useScrollToSection } from '@/hooks';
-import { GlowCircle } from '@/components';
 import {
   Navbar,
   Footer,
@@ -13,19 +13,12 @@ import {
 } from '@/features';
 
 function AppContent() {
-  const { theme } = useTheme();
   const { activeSection, scrollToSection } = useScrollToSection();
 
   return (
-    <div className={`min-h-screen ${theme.bg} ${theme.text} transition-colors duration-300 relative overflow-hidden`}>
-      {/* Background glow effects */}
-      <GlowCircle position="top" color="purple" />
-      <GlowCircle position="bottom" color="violet" />
-
-      {/* Navigation */}
+    <div className="min-h-screen text-text relative overflow-hidden">
       <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
-      {/* Main content */}
       <main>
         <HeroSection onContactClick={() => scrollToSection('contact')} />
         <AboutSection />
@@ -35,7 +28,6 @@ function AppContent() {
         <ContactSection />
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );
@@ -44,7 +36,9 @@ function AppContent() {
 export default function App() {
   return (
     <ThemeProvider>
-      <AppContent />
+      <TooltipProvider>
+        <AppContent />
+      </TooltipProvider>
     </ThemeProvider>
   );
 }

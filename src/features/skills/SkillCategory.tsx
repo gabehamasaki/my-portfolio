@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
-import { useTheme } from '@/context';
-import { Theme } from '@/types';
+import { Card, CardContent, CardTitle } from 'hamasakis-ui/card';
+import { Separator } from 'hamasakis-ui/separator';
 
 interface SkillCategoryProps {
   title: string;
@@ -9,35 +9,28 @@ interface SkillCategoryProps {
 }
 
 export function SkillCategory({ title, skills, index }: SkillCategoryProps) {
-  const { theme, isDark } = useTheme();
-
   return (
     <motion.div
-      className={`space-y-4 p-6 rounded-lg ${isDark ? 'bg-white/5' : 'bg-black/5'} backdrop-blur-sm border ${theme.border} hover:border-purple-500/30 transition-all duration-300`}
+      className="flex h-full flex-col"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: 0.1 * index }}
-      whileHover={{ y: -4 }}
     >
-      <h3 className={`text-sm uppercase tracking-wider text-purple-400 ${theme.border} border-b pb-3`}>
-        {title}
-      </h3>
-      <ul className="space-y-2">
-        {skills.map((skill, skillIndex) => (
-          <motion.li
-            key={skill}
-            className={`${theme.textSecondary} flex items-center gap-2`}
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: 0.05 * skillIndex }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-purple-500/50" />
-            {skill}
-          </motion.li>
-        ))}
-      </ul>
+      <Card className="flex-1">
+        <CardTitle className="text-base uppercase tracking-wider">{title}</CardTitle>
+        <Separator />
+        <CardContent>
+          <ul className="space-y-2">
+            {skills.map((skill) => (
+              <li key={skill} className="text-soft flex items-center gap-2">
+                <span className="size-1.5 flex-none bg-lamp-shade" />
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
     </motion.div>
   );
 }
