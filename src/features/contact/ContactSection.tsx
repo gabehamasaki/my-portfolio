@@ -25,7 +25,7 @@ export function ContactSection() {
       >
         <Window title={t('contact.title')}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 py-4">
-            <div className="space-y-8">
+            <div className="flex flex-col gap-8">
               <p className="text-soft text-lg leading-relaxed">{t('contact.subtitle')}</p>
 
               <div className="flex flex-wrap gap-2">
@@ -34,8 +34,8 @@ export function ContactSection() {
                 ))}
               </div>
 
-              <div className="pt-8">
-                <Logo className="w-full max-w-[420px] h-auto" />
+              <div className="flex flex-1 items-center justify-center px-4 py-8">
+                <Logo className="w-full max-w-[380px] h-auto" />
               </div>
             </div>
 
