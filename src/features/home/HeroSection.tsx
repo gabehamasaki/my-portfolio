@@ -20,7 +20,7 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <Logo className="w-[300px] h-[140px] md:w-[450px] md:h-[210px]" />
+          <Logo className="w-[300px] h-auto md:w-[480px]" />
 
           <motion.div
             className="text-center space-y-6"
