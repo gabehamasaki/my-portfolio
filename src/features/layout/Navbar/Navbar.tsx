@@ -30,7 +30,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
     <nav className="fixed top-0 z-50 w-full border-b-[3px] border-line bg-bar">
       <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
         <button onClick={() => handleNavigate('home')} className="cursor-pointer text-text" aria-label={t('nav.home')}>
-          <LogoCompact className="w-[140px] h-[40px] md:w-[180px] md:h-[50px]" />
+          <LogoCompact />
         </button>
 
         <div className="hidden md:flex items-center gap-2">
