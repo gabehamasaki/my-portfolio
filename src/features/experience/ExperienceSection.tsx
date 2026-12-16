@@ -12,7 +12,7 @@ export function ExperienceSection() {
   return (
     <section id="experience" className="portfolio-section min-h-screen flex items-center justify-center px-4 md:px-8 py-20">
       <motion.div
-        className="max-w-4xl w-full"
+        className="max-w-5xl w-full"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}

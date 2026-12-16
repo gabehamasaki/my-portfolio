@@ -20,7 +20,7 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <Logo />
+          <Logo className="w-[300px] h-[140px] md:w-[450px] md:h-[210px]" />
 
           <motion.div
             className="text-center space-y-6"
@@ -28,10 +28,10 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.8 }}
           >
-            <h1 className="font-display text-lg md:text-2xl tracking-[0.2em] md:tracking-[0.3em] uppercase">
+            <h1 className="font-display text-lg md:text-3xl tracking-[0.2em] md:tracking-[0.3em] uppercase">
               {t('hero.title')}
             </h1>
-            <p className="text-lg md:text-xl text-soft max-w-2xl leading-relaxed">
+            <p className="text-lg md:text-2xl text-soft max-w-2xl leading-relaxed">
               {t('hero.subtitle')}
             </p>
           </motion.div>
