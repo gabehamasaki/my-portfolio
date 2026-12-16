@@ -120,8 +120,8 @@ importers:
         specifier: 8.6.0
         version: 8.6.0(react@19.3.1)
       hamasakis-ui:
-        specifier: github:gabehamasaki/hamasakis-ui#9b622aa
-        version: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9b622aa893651752aa0f8ada01662eb64473e66e(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12)
+        specifier: github:gabehamasaki/hamasakis-ui#v0.4.1
+        version: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/87927329416dd74d11bbefb9352f4579403c7901(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12)
       i18next:
         specifier: ^25.8.0
         version: 25.8.0
@@ -2516,8 +2516,8 @@ packages:
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
 
-  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9b622aa893651752aa0f8ada01662eb64473e66e:
-    resolution: {tarball: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9b622aa893651752aa0f8ada01662eb64473e66e}
+  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/87927329416dd74d11bbefb9352f4579403c7901:
+    resolution: {tarball: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/87927329416dd74d11bbefb9352f4579403c7901}
     version: 0.1.0
     peerDependencies:
       react: '>=19'
@@ -5367,7 +5367,7 @@ snapshots:
 
   graceful-fs@4.2.11: {}
 
-  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9b622aa893651752aa0f8ada01662eb64473e66e(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12):
+  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/87927329416dd74d11bbefb9352f4579403c7901(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12):
     dependencies:
       '@fontsource-variable/atkinson-hyperlegible-next': 5.3.1
       '@fontsource-variable/pixelify-sans': 5.3.1
