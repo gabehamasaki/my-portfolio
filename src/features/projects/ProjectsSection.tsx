@@ -1,9 +1,10 @@
 import { useEffect, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { AutoCarousel, CarouselSlide, CollectionToolbar, PaginatedVirtualGrid } from '@/components/collection';
+import { CollectionToolbar, PaginatedVirtualGrid } from '@/components/collection';
 import { getDisplayProjectKeys, PROJECT_META, type ProjectKey } from '@/data/projectsConfig';
 import { useInViewport, usePagination, useViewMode } from '@/hooks';
+import { Carousel } from 'hamasakis-ui/carousel';
 import { Window } from 'hamasakis-ui/window';
 import { ProjectCard } from './ProjectCard';
 
@@ -62,17 +63,9 @@ export function ProjectsSection() {
                     />
 
                     {viewMode === 'slide' ? (
-                        <AutoCarousel
-                            itemCount={displayProjectKeys.length}
-                            slidesPerView={2}
-                            autoplayEnabled={isInView}
-                        >
-                            {displayProjectKeys.map((key, index) => (
-                                <CarouselSlide key={key} slidesPerView={2}>
-                                    {renderProjectCard(key, index)}
-                                </CarouselSlide>
-                            ))}
-                        </AutoCarousel>
+                        <Carousel slidesPerView={2} autoplay={isInView ? 6000 : false} dots framed={false}>
+                            {displayProjectKeys.map((key, index) => renderProjectCard(key, index))}
+                        </Carousel>
                     ) : (
                         <PaginatedVirtualGrid
                             items={pagination.pageItems}

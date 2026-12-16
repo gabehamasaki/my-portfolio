@@ -44,7 +44,7 @@
     "cmdk": "1.1.1",
     "date-fns": "3.6.0",
     "embla-carousel-react": "8.6.0",
-    "hamasakis-ui": "github:gabehamasaki/hamasakis-ui#9d321bbdc536b8ad43438d08b64865670ad7b786",
+    "hamasakis-ui": "github:gabehamasaki/hamasakis-ui#9fae1dc78ca89ca55fd29b58c93ec81f64d3c91c",
     "i18next": "^25.8.0",
     "input-otp": "1.4.2",
     "lucide-react": "0.487.0",

@@ -120,8 +120,8 @@ importers:
         specifier: 8.6.0
         version: 8.6.0(react@19.3.1)
       hamasakis-ui:
-        specifier: github:gabehamasaki/hamasakis-ui#9d321bbdc536b8ad43438d08b64865670ad7b786
-        version: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9d321bbdc536b8ad43438d08b64865670ad7b786(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12)
+        specifier: github:gabehamasaki/hamasakis-ui#9fae1dc78ca89ca55fd29b58c93ec81f64d3c91c
+        version: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9fae1dc78ca89ca55fd29b58c93ec81f64d3c91c(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12)
       i18next:
         specifier: ^25.8.0
         version: 25.8.0
@@ -2516,8 +2516,8 @@ packages:
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
 
-  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9d321bbdc536b8ad43438d08b64865670ad7b786:
-    resolution: {tarball: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9d321bbdc536b8ad43438d08b64865670ad7b786}
+  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9fae1dc78ca89ca55fd29b58c93ec81f64d3c91c:
+    resolution: {tarball: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9fae1dc78ca89ca55fd29b58c93ec81f64d3c91c}
     version: 0.1.0
     peerDependencies:
       react: '>=19'
@@ -5361,7 +5361,7 @@ snapshots:
 
   graceful-fs@4.2.11: {}
 
-  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9d321bbdc536b8ad43438d08b64865670ad7b786(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12):
+  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9fae1dc78ca89ca55fd29b58c93ec81f64d3c91c(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12):
     dependencies:
       '@fontsource-variable/atkinson-hyperlegible-next': 5.3.1
       '@fontsource-variable/pixelify-sans': 5.3.1

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+import { Timeline } from 'hamasakis-ui/timeline';
 import { Window } from 'hamasakis-ui/window';
 import { ExperienceItem } from './ExperienceItem';
 
@@ -18,8 +19,8 @@ export function ExperienceSection() {
         transition={{ duration: 0.6 }}
       >
         <Window title={t('experience.title')}>
-          <div className="relative py-4 pl-2">
-            {JOB_KEYS.map((jobKey, index) => {
+          <Timeline className="py-4">
+            {JOB_KEYS.map((jobKey) => {
               const website = t(`experience.jobs.${jobKey}.companyWebsite`, { defaultValue: '' });
               const linkedIn = t(`experience.jobs.${jobKey}.companyLinkedIn`, { defaultValue: '' });
 
@@ -30,14 +31,13 @@ export function ExperienceSection() {
                   company={t(`experience.jobs.${jobKey}.company`)}
                   period={t(`experience.jobs.${jobKey}.period`)}
                   description={t(`experience.jobs.${jobKey}.description`)}
-                  index={index}
                   companyWebsite={website || undefined}
                   companyLinkedIn={linkedIn || undefined}
                   linkedInLabel={t('experience.linkedIn')}
                 />
               );
             })}
-          </div>
+          </Timeline>
         </Window>
       </motion.div>
     </section>
