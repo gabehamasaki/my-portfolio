@@ -16,7 +16,7 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <LogoCompact />
+            <LogoCompact className="flex h-[64px] md:h-[80px]" />
             <p className="text-soft text-sm">
               © {new Date().getFullYear()} Hamasakis. {t('footer.rights')}
             </p>

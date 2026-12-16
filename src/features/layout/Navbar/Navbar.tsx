@@ -31,8 +31,8 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
     <nav aria-label={t('a11y.mainNav')} className="fixed top-0 z-50 w-full border-b-[3px] border-line bg-bar">
       <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
         <button onClick={() => handleNavigate('home')} className="cursor-pointer text-text">
-          <LogoCompact className="w-[140px] h-[40px] md:w-[180px] md:h-[50px]" />
-          <span className="sr-only">Hamasakis, {t('nav.home')}</span>
+          <LogoCompact />
+          <span className="sr-only">{t('nav.home')}</span>
         </button>
 
         <div className="hidden md:flex items-center gap-2">
