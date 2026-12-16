@@ -1,6 +1,8 @@
-import { ThemeProvider, useTheme } from '@/context';
+import { ThemeProvider } from 'hamasakis-ui/theme-provider';
+import { TooltipProvider } from 'hamasakis-ui/tooltip';
+import { useTranslation } from 'react-i18next';
 import { useScrollToSection } from '@/hooks';
-import { GlowCircle } from '@/components';
+import { AccessibilityProvider } from '@/components/common/Accessibility';
 import {
   Navbar,
   Footer,
@@ -13,20 +15,20 @@ import {
 } from '@/features';
 
 function AppContent() {
-  const { theme } = useTheme();
+  const { t } = useTranslation();
   const { activeSection, scrollToSection } = useScrollToSection();
 
   return (
-    <div className={`min-h-screen ${theme.bg} ${theme.text} transition-colors duration-300 relative overflow-hidden`}>
-      {/* Background glow effects */}
-      <GlowCircle position="top" color="purple" />
-      <GlowCircle position="bottom" color="violet" />
-
-      {/* Navigation */}
+    <div className="min-h-screen text-text relative overflow-hidden">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-lamp focus:px-3 focus:py-1.5 focus:font-semibold focus:text-on-lamp"
+      >
+        {t('a11y.skipToContent')}
+      </a>
       <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
-      {/* Main content */}
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <HeroSection onContactClick={() => scrollToSection('contact')} />
         <AboutSection />
         <SkillsSection />
@@ -35,7 +37,6 @@ function AppContent() {
         <ContactSection />
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );
@@ -44,7 +45,11 @@ function AppContent() {
 export default function App() {
   return (
     <ThemeProvider>
-      <AppContent />
+      <AccessibilityProvider>
+        <TooltipProvider>
+          <AppContent />
+        </TooltipProvider>
+      </AccessibilityProvider>
     </ThemeProvider>
   );
 }
