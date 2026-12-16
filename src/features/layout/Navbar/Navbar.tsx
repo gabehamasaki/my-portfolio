@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTrigger } from 'hamasakis-ui/sheet';
 import { useThemeContext } from 'hamasakis-ui/theme-provider';
 import { LogoCompact } from '@/components/common/Logo';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
+import { PaletteSwitcher } from '@/components/common/PaletteSwitcher';
 import { AccessibilityMenu } from '@/components/common/Accessibility';
 
 const NAV_SECTIONS = ['home', 'about', 'experience', 'projects', 'contact'] as const;
@@ -51,6 +52,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
           <div className="flex items-center gap-2 pl-4 ml-2 border-l-[3px] border-line">
             <LanguageSwitcher />
+            <PaletteSwitcher />
             <AccessibilityMenu />
             <Button icon onClick={toggleTheme} aria-label={t('a11y.toggleTheme')} title={t('a11y.toggleTheme')}>
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -60,6 +62,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
         <div className="flex md:hidden items-center gap-2">
           <LanguageSwitcher />
+          <PaletteSwitcher />
           <AccessibilityMenu />
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild>
