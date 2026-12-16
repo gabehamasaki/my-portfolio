@@ -8,6 +8,7 @@ export function LogoCompact({ className }: LogoCompactProps) {
       viewBox="0 0 180 50"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
       className={className || "w-[180px] h-[50px]"}
     >
       {/* Kanji Characters */}

@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTrigger } from 'hamasakis-ui/sheet';
 import { useThemeContext } from 'hamasakis-ui/theme-provider';
 import { LogoCompact } from '@/components/common/Logo';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
+import { AccessibilityMenu } from '@/components/common/Accessibility';
 
 const NAV_SECTIONS = ['home', 'about', 'experience', 'projects', 'contact'] as const;
 
@@ -27,10 +28,11 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
   };
 
   return (
-    <nav className="fixed top-0 z-50 w-full border-b-[3px] border-line bg-bar">
+    <nav aria-label={t('a11y.mainNav')} className="fixed top-0 z-50 w-full border-b-[3px] border-line bg-bar">
       <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
-        <button onClick={() => handleNavigate('home')} className="cursor-pointer text-text" aria-label={t('nav.home')}>
+        <button onClick={() => handleNavigate('home')} className="cursor-pointer text-text">
           <LogoCompact className="w-[140px] h-[40px] md:w-[180px] md:h-[50px]" />
+          <span className="sr-only">Hamasakis, {t('nav.home')}</span>
         </button>
 
         <div className="hidden md:flex items-center gap-2">
@@ -40,6 +42,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
               size="sm"
               variant={activeSection === section ? 'primary' : 'ghost'}
               onClick={() => handleNavigate(section)}
+              aria-current={activeSection === section ? 'true' : undefined}
               className="uppercase tracking-wider"
             >
               {t(`nav.${section}`)}
@@ -48,7 +51,8 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
           <div className="flex items-center gap-2 pl-4 ml-2 border-l-[3px] border-line">
             <LanguageSwitcher />
-            <Button icon onClick={toggleTheme} aria-label="Toggle dark mode">
+            <AccessibilityMenu />
+            <Button icon onClick={toggleTheme} aria-label={t('a11y.toggleTheme')} title={t('a11y.toggleTheme')}>
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </Button>
           </div>
@@ -56,9 +60,10 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
         <div className="flex md:hidden items-center gap-2">
           <LanguageSwitcher />
+          <AccessibilityMenu />
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild>
-              <Button icon aria-label="Toggle menu">
+              <Button icon aria-label={t('a11y.openMenu')}>
                 <Menu className="w-5 h-5" />
               </Button>
             </SheetTrigger>
@@ -76,10 +81,10 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 ))}
               </div>
               <div className="mt-auto flex items-center justify-between">
-                <span className="text-sm uppercase tracking-wider text-soft">Theme</span>
+                <span className="text-sm uppercase tracking-wider text-soft">{t('a11y.theme')}</span>
                 <Button onClick={toggleTheme} className="flex items-center gap-2">
                   {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                  {isDark ? 'Light' : 'Dark'}
+                  {isDark ? t('a11y.light') : t('a11y.dark')}
                 </Button>
               </div>
             </SheetContent>

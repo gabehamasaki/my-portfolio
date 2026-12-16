@@ -114,5 +114,23 @@
         "architecture": "Systems Architecture",
         "sre": "Site Reliability Engineering (SRE)",
         "cloud": "Cloud Computing (Azure/AWS)"
+    },
+    "a11y": {
+        "open": "Accessibility",
+        "title": "Accessibility",
+        "textSize": "Text size",
+        "readableFont": "More readable font",
+        "highContrast": "High contrast",
+        "reduceMotion": "Reduce motion",
+        "underlineLinks": "Underline links",
+        "reset": "Reset to default",
+        "skipToContent": "Skip to content",
+        "mainNav": "Main navigation",
+        "toggleTheme": "Toggle light/dark theme",
+        "openMenu": "Open menu",
+        "theme": "Theme",
+        "light": "Light",
+        "dark": "Dark",
+        "changeLanguage": "Change language"
     }
 }

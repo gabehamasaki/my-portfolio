@@ -10,14 +10,15 @@ const languages = [
 ];
 
 export function LanguageSwitcher() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const currentLang = languages.find((l) => l.code === i18n.language) || languages[0];
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button size="sm" className="flex items-center gap-1.5" aria-label="Change language">
+        <Button size="sm" className="flex items-center gap-1.5">
           <PixelIcon name="globe" />
+          <span className="sr-only">{t('a11y.changeLanguage')}: </span>
           {currentLang.label}
         </Button>
       </DropdownMenuTrigger>

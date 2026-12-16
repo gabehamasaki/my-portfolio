@@ -120,8 +120,8 @@ importers:
         specifier: 8.6.0
         version: 8.6.0(react@19.3.1)
       hamasakis-ui:
-        specifier: github:gabehamasaki/hamasakis-ui#v0.3.0
-        version: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9dc5b3f355503ceb9f880c91baa8fd6c4f539082(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12)
+        specifier: github:gabehamasaki/hamasakis-ui#9b622aa
+        version: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9b622aa893651752aa0f8ada01662eb64473e66e(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12)
       i18next:
         specifier: ^25.8.0
         version: 25.8.0
@@ -2516,8 +2516,8 @@ packages:
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
 
-  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9dc5b3f355503ceb9f880c91baa8fd6c4f539082:
-    resolution: {tarball: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9dc5b3f355503ceb9f880c91baa8fd6c4f539082}
+  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9b622aa893651752aa0f8ada01662eb64473e66e:
+    resolution: {tarball: https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9b622aa893651752aa0f8ada01662eb64473e66e}
     version: 0.1.0
     peerDependencies:
       react: '>=19'
@@ -2752,6 +2752,12 @@ packages:
   picomatch@4.0.3:
     resolution: {integrity: sha512-5gTmgEY/sqK6gFXLIsQNH19lWb4ebPDLA4SdLP7dsWkIXHWlG66oPuVvXSGFPppYZz8ZDZq0dYYrbHfBCVUb1Q==}
     engines: {node: '>=12'}
+
+  pixelarticons@2.4.2:
+    resolution: {integrity: sha512-BZKSU5ckLuioZCzES4fEmdQfnI8XEiQlHljdIVk+N6+KH7vTBQJNtMs+V0LQF7nC7cZbKT0qBXFOsT35sl8uhg==}
+    hasBin: true
+    peerDependencies:
+      react: '>=16'
 
   postcss@8.5.6:
     resolution: {integrity: sha512-3Ybi1tAuwAP9s0r1UQ2J4n5Y0G05bJkpUIO0/bI9MhwmD70S5aTWbXGBwxHrelT+XM1k6dM0pk+SwNkpTRN7Pg==}
@@ -5361,7 +5367,7 @@ snapshots:
 
   graceful-fs@4.2.11: {}
 
-  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9dc5b3f355503ceb9f880c91baa8fd6c4f539082(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12):
+  hamasakis-ui@https://codeload.github.com/gabehamasaki/hamasakis-ui/tar.gz/9b622aa893651752aa0f8ada01662eb64473e66e(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react-is@19.2.4)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.1.12):
     dependencies:
       '@fontsource-variable/atkinson-hyperlegible-next': 5.3.1
       '@fontsource-variable/pixelify-sans': 5.3.1
@@ -5370,6 +5376,7 @@ snapshots:
       date-fns: 4.4.0
       embla-carousel-react: 8.6.0(react@19.3.1)
       input-otp: 1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      pixelarticons: 2.4.2(react@19.3.1)
       radix-ui: 1.8.4(@types/react@19.2.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-day-picker: 10.0.3(@types/react@19.2.10)(react@19.3.1)
@@ -5558,6 +5565,10 @@ snapshots:
   picocolors@1.1.1: {}
 
   picomatch@4.0.3: {}
+
+  pixelarticons@2.4.2(react@19.3.1):
+    dependencies:
+      react: 19.3.1
 
   postcss@8.5.6:
     dependencies:

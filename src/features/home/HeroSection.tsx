@@ -31,7 +31,7 @@ export function HeroSection({ onContactClick }: HeroSectionProps) {
             <h1 className="font-display text-lg md:text-3xl tracking-[0.2em] md:tracking-[0.3em] uppercase">
               {t('hero.title')}
             </h1>
-            <p className="text-lg md:text-2xl text-soft max-w-2xl leading-relaxed">
+            <p className="text-lg md:text-2xl text-text max-w-2xl leading-relaxed">
               {t('hero.subtitle')}
             </p>
           </motion.div>
