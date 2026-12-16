@@ -35,7 +35,7 @@ export function ContactSection() {
               </div>
 
               <div className="pt-8">
-                <Logo className="w-48 h-24 opacity-50" />
+                <Logo className="w-full max-w-[420px] h-auto" />
               </div>
             </div>
 
