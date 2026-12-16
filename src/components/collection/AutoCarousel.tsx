@@ -67,27 +67,27 @@ export function AutoCarousel({
       </div>
 
       {itemCount > 1 && (
-        <>
-          <Button icon onClick={scrollPrev} className="absolute left-0 top-1/2 z-10 -translate-y-1/2" aria-label="Previous slide">
-            <ChevronLeft className="h-5 w-5" />
-          </Button>
-          <Button icon onClick={scrollNext} className="absolute right-0 top-1/2 z-10 -translate-y-1/2" aria-label="Next slide">
-            <ChevronRight className="h-5 w-5" />
-          </Button>
-          <div className="mt-4 flex justify-center gap-1.5">
-            {Array.from({ length: itemCount }).map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => emblaApi?.scrollTo(index)}
-                className={`size-3 cursor-pointer border-2 border-line ${
-                  index === selectedIndex ? 'bg-lamp' : 'bg-well hover:bg-bar'
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <Button icon onClick={scrollPrev} aria-label="Previous slide">
+              <ChevronLeft className="h-5 w-5" />
+            </Button>
+            <div className="flex gap-1.5">
+              {Array.from({ length: itemCount }).map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => emblaApi?.scrollTo(index)}
+                  className={`size-3 cursor-pointer border-2 border-line ${
+                    index === selectedIndex ? 'bg-lamp' : 'bg-well hover:bg-bar'
+                  }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </div>
+            <Button icon onClick={scrollNext} aria-label="Next slide">
+              <ChevronRight className="h-5 w-5" />
+            </Button>
           </div>
-        </>
       )}
     </div>
   );
