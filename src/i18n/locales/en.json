@@ -131,6 +131,7 @@
         "theme": "Theme",
         "light": "Light",
         "dark": "Dark",
-        "changeLanguage": "Change language"
+        "changeLanguage": "Change language",
+        "changePalette": "Change color palette"
     }
 }
